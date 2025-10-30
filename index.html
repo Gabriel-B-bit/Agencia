@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traveling Well - Agencia de Viajes</title>
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f0faff;
+      color: #333;
+      margin: 0;
+    }
+    /* HEADER */
+    header {
+      background-color: #00b4d8;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 35px;
+    }
+    /* CONTENIDO */
+    section {
+      padding: 20px ;
+      flex: 1;
+      display: flex ;
+      flex-wrap: wrap;
+    }
+
+    /* NAV */
+    nav {
+      flex:1 ;
+      min-width: 250px;
+      max-width: 300px;
+      background: linear-gradient(180deg, #0096c7, #0077b6);
+      color: #fff;
+      padding: 20px ;
+
+     
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li {
+      margin-bottom: 15px ;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffd166;
+    }
+    
+
+    article {
+      flex: 3;
+      background-color: #0077b6;
+      padding: 20px;
+
+    }
+
+
+
+    /* BUSCADOR */
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      align-items: center;
+    }
+
+    .search-form label {
+      font-weight: 500;
+      margin-right: 5px;
+    }
+
+    .search-form input,
+    .search-form select,
+    .search-form button {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .search-form button {
+      background-color: #00b4d8;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .search-form button:hover {
+      background-color: #0077b6;
+    }
+
+    /* PROMOCIONES */
+    .promos {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .promo-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      flex: 1 1 250px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      color: #023e8a;
+      font-weight: 600;
+    }
+
+    .promo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      background: #caf0f8;
+      cursor: pointer;
+    }
+
+    /* CARRUSELES */
+    .carousel {
+      position: relative;
+      /* El carrusel ahora usará scroll horizontal nativo con scroll-snap.
+         Esto elimina la necesidad de JS para desplazar las diapositivas
+         y mantiene la estructura HTML existente. */
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      /* Scroll horizontal y snap para navegación sin JS */
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    .carousel-item {
+      min-width: 300px;
+      margin: 0 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+      /* Alineación para scroll-snap */
+      scroll-snap-align: start;
+      flex: 0 0 auto; /* Evita que los items se estiren; mantienen su ancho mínimo */
+    }
+
+    .carousel-item:hover {
+      transform: scale(1.03);
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background-color: #ddd;
+    }
+
+    /* Ocultamos los botones prev/next porque ya no funcionan sin JS.
+       Si más adelante desea controles accesibles sin JS, podemos
+       transformarlos en enlaces a anclas o implementar inputs/labels. */
+    .carousel-btn {
+      display: none;
+    }
+
+    /* FORMULARIO LOGIN */
+    .form-container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      padding: 25px;
+      max-width: 400px;
+      margin-top: 20px;
+    }
+
+    .form-container h1 {
+      color: #0077b6;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .form-container input,
+    .form-container select,
+    .form-container button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .form-container button {
+      background-color: #00b4d8;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .form-container button:hover {
+      background-color: #0077b6;
+    }
+
+    /* BOTÓN GOOGLE */
+    .google-btn {
+      background-color: #fff;
+      color: #555;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 500;
+      padding: 10px;
+      cursor: pointer;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .google-btn img {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+    }
+
+    .google-btn:hover {
+      background-color: #f8f9fa;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #00b4d8;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.9em;
+      position: fixed;
+      bottom: 0;
+      left: 230px;
+      right: 0;
+    }
+
+    /* RESPONSIVE */
+   @media (max-width: 768px) {
+      nav {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        position: fixed;
+        top: 0;
+        height: 60px;
+        z-index: 20;
+      }
+
+      header {
+        top: 60px;
+        left: 0;
+        right: 0;
+      }
+
+      section {
+        margin: 140px 10px 80px 10px;
+      }
+
+      footer {
+        left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <nav>
+    <h2>🌍 Traveling Well</h2>
+    <ul>
+      <li><a href="#Inicio">Inicio</a></li>
+      <li><a href="#PaquetesTuristicos">Paquetes</a></li>
+      <li><a href="#Vuelos">Vuelos</a></li>
+      <li><a href="#Hoteles">Hoteles</a></li>
+      <li><a href="#Transporte">Transporte</a></li>
+      <li><a href="#Login">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- ENCABEZADO -->
+  <header>
+    ✈️ Agencia de Viajes - Traveling Well
+  </header>
+
+  <!-- CONTENIDO -->
+  <section>
+    <!-- BUSCADOR -->
+    <article>
+      <h1 id="Inicio">Buscar tu viaje</h1>
+      <form class="search-form">
+        <label>Destino:</label>
+        <select required>
+          <option value="">Seleccionar...</option>
+          <option>Quito</option>
+          <option>Madrid</option>
+          <option>París</option>
+          <option>Cancún</option>
+          <option>Buenos Aires</option>
+        </select>
+
+        <label>Entrada:</label>
+        <input type="date" required>
+
+        <label>Salida:</label>
+        <input type="date" required>
+
+        <label>Personas:</label>
+        <input type="number" min="1" value="1">
+
+        <button type="submit">Buscar</button>
+      </form>
+    </article>
+
+    <!-- CARRUSEL DE VUELOS -->
+    <article>
+      <h1 id="Vuelos">Vuelos</h1>
+      <div class="carousel" id="vuelos">
+        <button class="carousel-btn prev">❮</button>
+        <div class="carousel-track">
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" alt="Avión despegando"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=800" alt="Avión sobre nubes"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1485319624763-3e1e6f7e0f11?w=800" alt="Pasajeros abordando"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=800" alt="Avión en aeropuerto"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800" alt="Avión al atardecer"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1508614999368-9260051291ea?w=800" alt="Vista desde ventana del avión"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800" alt="Pasillo de aeropuerto"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1508704019882-f9cf40e475b4?w=800" alt="Avión privado"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1548625361-58a9b86aa83b?w=800" alt="Avión en pista"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800" alt="Avión en el cielo azul"></div>
+        </div>
+        <button class="carousel-btn next">❯</button>
+      </div>
+    </article>
+
+    <!-- CARRUSEL DE HOTELES -->
+    <article>
+      <h1 id="Hoteles">Hoteles</h1>
+      <div class="carousel" id="hoteles">
+        <button class="carousel-btn prev">❮</button>
+        <div class="carousel-track">
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1501117716987-c8e1ecb2108d?w=800" alt="Hotel junto a la playa"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800" alt="Habitación moderna"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Piscina de hotel"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1560067174-e553b364760d?w=800" alt="Lobby elegante"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1559599101-f09722fb4940?w=800" alt="Hotel de montaña"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800" alt="Hotel con vista al mar"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800" alt="Habitación con terraza"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1551776235-dde6d4829808?w=800" alt="Hotel de lujo"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1590490359683-72cfe4a9f6b4?w=800" alt="Cama king size"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800" alt="Vista desde el balcón"></div>
+        </div>
+        <button class="carousel-btn next">❯</button>
+      </div>
+    </article>
+
+    <!-- CARRUSEL DE TRANSPORTE -->
+    <article>
+      <h1 id="Transporte">Transporte</h1>
+      <div class="carousel" id="transporte">
+        <button class="carousel-btn prev">❮</button>
+        <div class="carousel-track">
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800" alt="Auto de alquiler"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=800" alt="Bus turístico"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800" alt="Furgoneta de viaje"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1563720223185-1106b34c03b9?w=800" alt="Taxi moderno"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800" alt="Autobús en ruta"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?w=800" alt="Tren turístico"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1549924231-f129b911e442?w=800" alt="Moto scooter"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1614014070352-9c141b0e6a76?w=800" alt="Barco turístico"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?w=800" alt="Bicicletas de ciudad"></div>
+          <div class="carousel-item"><img src="https://images.unsplash.com/photo-1597007236454-6b8c57fa3b8b?w=800" alt="Furgón ejecutivo"></div>
+        </div>
+        <button class="carousel-btn next">❯</button>
+      </div>
+    </article>
+
+    <!-- LOGIN -->
+    <article>
+      <div class="form-container">
+        <h1 id="Login">Iniciar Sesión</h1>
+        <form>
+          <input type="text" placeholder="Nombres" required>
+          <input type="text" placeholder="Apellidos" required>
+          <input type="email" placeholder="Correo Electrónico" required>
+          <select>
+            <option>+593</option>
+            <option>+57</option>
+            <option>+52</option>
+          </select>
+          <input type="text" placeholder="Teléfono">
+          <button type="submit">Iniciar Sesión</button>
+          <button type="button" class="google-btn">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google Logo">
+            Continuar con Google
+          </button>
+        </form>
+      </div>
+    </article>
+  </section>
+
+  <!-- PIE -->
+  <footer>
+    © 2025 Traveling Well - Todos los derechos reservados
+  </footer>
+
+</body>
+</html>
